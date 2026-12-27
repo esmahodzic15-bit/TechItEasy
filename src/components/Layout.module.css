@@ -1,0 +1,122 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 18px;
+  padding: 14px max(5vw, 18px);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1.5px solid var(--line);
+}
+
+.brand {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  color: var(--mocha);
+  justify-self: start;
+  white-space: nowrap;
+}
+
+.nav {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  justify-self: center; 
+  justify-content: center;
+}
+
+.nav a {
+  text-decoration: none;
+  font-weight: 700;
+  color: var(--mocha);
+  padding: 6px 2px;
+}
+
+.nav a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-color: var(--pink);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 6px;
+}
+
+.sizes {
+  display: flex;
+  gap: 6px;
+  justify-self: end; 
+  flex-wrap: nowrap;
+}
+
+.sizes button {
+  background: var(--sand);
+  color: var(--mocha);
+  border-color: var(--line);
+  min-width: 46px;
+  min-height: 40px;
+  padding: 6px 12px;
+  box-shadow: none;
+}
+
+.sizes button:hover:not(:disabled) {
+  background: var(--pink);
+  border-color: var(--pink);
+  color: var(--dark);
+}
+
+.main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 34px 20px 60px;
+  min-height: 68vh;
+}
+
+.storageWarning {
+  background: var(--accent-soft);
+  border-left: 5px solid var(--pink);
+  padding: 12px 16px;
+  border-radius: 10px;
+}
+
+.footer {
+  text-align: center;
+  background: var(--mocha);
+  color: var(--sand);
+  padding: 32px 20px;
+}
+
+.footer a {
+  color: var(--pink);
+  font-weight: 700;
+}
+
+.skip {
+  position: absolute;
+  left: -999px;
+}
+
+.skip:focus {
+  left: 10px;
+  top: 10px;
+  background: var(--surface);
+  padding: 10px;
+  z-index: 30;
+}
+
+@media (max-width: 600px) {
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+
+  .nav {
+    order: 3;
+    width: 100%;
+    justify-content: flex-start;
+    gap: 12px;
+  }
+}
